@@ -9,16 +9,6 @@ export interface Qualification {
   confidence: number;
 }
 
-export interface Research {
-  overview: string;
-  industry: string;
-  headquarters: string;
-  employeeCount: string;
-  products: string[];
-  recentNews: string[];
-  growthSignals: string[];
-  droneUseCases: string[];
-}
 
 export interface CaseStudy {
   name: string;
