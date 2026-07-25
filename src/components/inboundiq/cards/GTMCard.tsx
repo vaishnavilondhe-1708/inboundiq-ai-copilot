@@ -1,4 +1,4 @@
-import { Route } from "lucide-react";
+import { Target } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ResultCard } from "../ResultCard";
@@ -6,7 +6,7 @@ import type { GTM } from "@/lib/api-types";
 
 export function GTMCard({ data }: { data: GTM }) {
   return (
-    <ResultCard title="Go-To-Market Recommendation" icon={Route} accent="emerald">
+    <ResultCard title="Go-To-Market Recommendation" icon={Target} accent="emerald">
       <div className="mb-4 rounded-xl border border-border/70 bg-muted/40 p-4">
         <div className="mb-2 flex items-center justify-between">
           <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">

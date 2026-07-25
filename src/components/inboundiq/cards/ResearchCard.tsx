@@ -6,10 +6,7 @@ import type { Research } from "@/lib/api-types";
 export function ResearchCard({ data }: { data: Research }) {
   return (
     <ResultCard title="Company Intelligence" icon={Building2} accent="purple">
-      <p className="mb-3 text-sm leading-relaxed text-foreground">
-        {data.overview}
-      </p>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-border/60 pt-3">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-1">
         <Field label="Industry">{data.industry}</Field>
         <Field label="Headquarters">{data.headquarters}</Field>
         <Field label="Employees">{data.employeeCount}</Field>
@@ -18,6 +15,17 @@ export function ResearchCard({ data }: { data: Research }) {
       <TagBlock label="Products" items={data.products} tone="blue" />
       <TagBlock label="Growth Signals" items={data.growthSignals} tone="emerald" />
       <TagBlock label="Drone Use Cases" items={data.droneUseCases} tone="violet" />
+
+      {data.droneOpportunity ? (
+        <div className="mt-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
+          <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+            Drone Opportunity
+          </div>
+          <p className="text-sm leading-relaxed text-foreground">
+            {data.droneOpportunity}
+          </p>
+        </div>
+      ) : null}
 
       {data.recentNews?.length ? (
         <div className="mt-3 border-t border-border/60 pt-3">

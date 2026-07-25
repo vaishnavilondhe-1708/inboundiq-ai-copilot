@@ -22,13 +22,16 @@ Given a raw inbound contact email, produce a rigorous, sales-ready analysis as S
     "products": string[],
     "recentNews": string[],
     "growthSignals": string[],
-    "droneUseCases": string[]
+    "droneUseCases": string[],
+    "droneOpportunity": string
   },
   "caseStudy": {
     "name": string,
     "industry": string,
     "similarCustomer": string,
-    "whyItMatches": string
+    "whyItMatches": string,
+    "similarityScore": number (0-100),
+    "matchReasons": string[] (3-4 short bullets)
   },
   "gtm": {
     "motion": "Direct AE" | "Partner-led",
@@ -46,7 +49,8 @@ Given a raw inbound contact email, produce a rigorous, sales-ready analysis as S
     "companySummary": string,
     "buyingSignals": string[],
     "recommendedCaseStudy": string,
-    "nextBestAction": string
+    "nextBestAction": string,
+    "risks": string[] (2-4 short items)
   }
 }
 

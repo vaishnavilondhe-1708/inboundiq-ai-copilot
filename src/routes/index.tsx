@@ -8,6 +8,7 @@ import {
   WorkflowTimeline,
   type WorkflowStep,
 } from "@/components/inboundiq/WorkflowTimeline";
+import { CardSkeleton } from "@/components/inboundiq/CardSkeleton";
 import { QualificationCard } from "@/components/inboundiq/cards/QualificationCard";
 import { ResearchCard } from "@/components/inboundiq/cards/ResearchCard";
 import { CaseStudyCard } from "@/components/inboundiq/cards/CaseStudyCard";
@@ -95,7 +96,7 @@ function Index() {
     <div className="min-h-screen bg-[radial-gradient(1200px_600px_at_10%_-10%,oklch(0.95_0.05_270/0.6),transparent),radial-gradient(1000px_500px_at_100%_0%,oklch(0.95_0.05_240/0.5),transparent)]">
       <Header />
 
-      <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="space-y-6">
             <AnalyzePanel
@@ -115,6 +116,14 @@ function Index() {
               </div>
             ) : null}
 
+            {loading && !result ? (
+              <section className="grid gap-5 md:grid-cols-2">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <CardSkeleton key={i} />
+                ))}
+              </section>
+            ) : null}
+
             {result ? (
               <section className="grid gap-5 md:grid-cols-2">
                 <QualificationCard data={result.qualification} />
@@ -127,7 +136,7 @@ function Index() {
             ) : null}
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+          <aside className="order-first lg:order-none lg:sticky lg:top-24 lg:self-start">
             <WorkflowTimeline steps={steps} />
           </aside>
         </div>
@@ -135,3 +144,4 @@ function Index() {
     </div>
   );
 }
+
