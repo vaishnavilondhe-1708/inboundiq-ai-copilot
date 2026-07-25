@@ -25,6 +25,8 @@ export interface CaseStudy {
   industry: string;
   similarCustomer: string;
   whyItMatches: string;
+  similarityScore?: number;
+  matchReasons?: string[];
 }
 
 export interface GTM {
