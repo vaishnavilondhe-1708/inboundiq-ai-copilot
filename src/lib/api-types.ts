@@ -48,6 +48,19 @@ export interface Summary {
   buyingSignals: string[];
   recommendedCaseStudy: string;
   nextBestAction: string;
+  risks?: string[];
+}
+
+export interface Research {
+  overview: string;
+  industry: string;
+  headquarters: string;
+  employeeCount: string;
+  products: string[];
+  recentNews: string[];
+  growthSignals: string[];
+  droneUseCases: string[];
+  droneOpportunity?: string;
 }
 
 export interface AnalyzeResponse {
